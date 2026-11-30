@@ -131,8 +131,33 @@
           <h2 class="section__title" id="experience-title">Production is where I work</h2>
         </div>
         <!-- Conteúdo do currículo de 2026-11-22 (Joshuel_Nobre_Resume_EN.docx). Fotos por empresa:
-             uma .gallery dentro de .job__body, até 3 imagens WebP sem EXIF, loading="lazy". -->
+             uma .gallery dentro de .job__body, até 3 imagens WebP sem EXIF, loading="lazy".
+             Navan: provisório, os tópicos são os da Smartrips no currículo até o Joshuel escrever os próprios. -->
         <ol class="timeline" role="list">
+          <li class="job job--current reveal">
+            <div class="job__side">
+              <img class="org__logo" src="/img/logos/navan.webp" width="40" height="40" loading="lazy" alt="">
+              <p class="job__company-name">Navan</p>
+              <p class="job__when">Aug 2026 — present</p>
+            </div>
+            <div class="job__body">
+              <h3 class="job__role">DevOps Engineer / SRE</h3>
+              <ul class="job__points">
+                <li>Focal point for infrastructure, security and incident response for the production platform on AWS.</li>
+                <li>Provision the entire AWS infrastructure with Terraform (EKS, RDS, ElastiCache, SQS, S3, KMS, IAM, CloudFront, Route53, SES and ECR) as versioned modules.</li>
+                <li>Administer multiple Amazon EKS clusters, including zero-downtime production upgrades (API compatibility and add-on validation) and troubleshooting of events, pods, HPA, resource limits and Linux nodes under load.</li>
+                <li>Built the observability stack with Prometheus, Grafana, Loki, Tempo and OpenTelemetry (distributed tracing), with PromQL dashboards for SLIs/SLOs, latency and resource usage.</li>
+                <li>Run CI/CD pipelines with GitHub Actions, using shared reusable workflows, and deploy to Kubernetes with Helm.</li>
+                <li>Use AI tools to write infrastructure code and automation (AI-assisted coding) and to troubleshoot incidents.</li>
+                <li>Led vulnerability remediation, bringing container image and AWS resource findings to zero with recurring Trivy scans and base image updates.</li>
+                <li>Harden workloads via securityContext (non-root, no privilege escalation, dropped capabilities, read-only filesystem, seccomp).</li>
+                <li>Retired the VPN in favor of ZTNA with Cloudflare Zero Trust and WARP (identity-based, per-application access), and manage Cloudflare DNS and edge with firewall rules and geoblocking.</li>
+                <li>Protect and audit the AWS environment with GuardDuty, WAF, KMS and event tracking through CloudTrail.</li>
+                <li>Own the company's security documentation and the Disaster Recovery strategy for production.</li>
+                <li>Administer Google Workspace: user accounts, groups, sharing permissions and security policies.</li>
+              </ul>
+            </div>
+          </li>
           <li class="job job--current reveal">
             <div class="job__side">
               <img class="org__logo" src="/img/logos/smartrips.webp" width="40" height="40" loading="lazy" alt="">
