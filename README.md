@@ -21,7 +21,7 @@ site/css/sections.css    header, hero, timeline, stack, credentials, languages, 
 
 Fonts: Geist and Geist Mono (OFL), served locally. No trackers, no external requests.
 
-`design/` keeps the original emblem files; `site/img/` the web versions (WebP, favicon, Apple touch icon).
+`design/` keeps the original emblem files and the hero portrait; `site/img/` the web versions (WebP, favicon, Apple touch icon; the portrait cropped to 4:5, no metadata).
 
 ## Run locally
 
