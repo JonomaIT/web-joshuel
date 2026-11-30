@@ -610,6 +610,27 @@
   font: var(--text-xs) / 1.6 var(--font-mono);
 }
 
+/* "Verify": o selo no Credly, em nova aba (como os links dos projetos, menor) */
+.cred-list a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-1);
+  min-height: 1.5rem;
+  font: 500 var(--text-xs) / 1 var(--font-sans);
+  color: var(--link);
+  text-decoration: none;
+}
+
+.cred-list a:hover {
+  text-decoration: underline;
+}
+
+.cred-list svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
 .credentials h3 {
   font-size: var(--text-lg);
   margin-bottom: var(--space-5);
