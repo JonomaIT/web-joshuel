@@ -97,10 +97,11 @@
     <!-- ------------------------------------------------------------ hero -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="container hero__grid">
-        <!-- Retrato: WebP 4:5 sem metadados, do corte central de design/portrait-2560-upscaled.jpg
-             (ampliação do original design/portrait-original.jpg). -->
+        <!-- Retrato: WebP 4:5 sem metadados, do corte central de design/portrait-approved.jpg (versão
+             aprovada pelo Joshuel, fundo refeito por IA). Foto nova = nomes novos: as imagens ficam
+             7 dias no cache do navegador. -->
         <figure class="hero__photo">
-          <img src="/img/portrait-640.webp" srcset="/img/portrait-320.webp 320w, /img/portrait-480.webp 480w, /img/portrait-640.webp 640w, /img/portrait-960.webp 960w, /img/portrait-1280.webp 1280w" sizes="(max-width: 860px) 16rem, 20rem" width="640" height="800" fetchpriority="high" alt="Joshuel smiling, arms crossed on a table">
+          <img src="/img/hero-640.webp" srcset="/img/hero-320.webp 320w, /img/hero-480.webp 480w, /img/hero-640.webp 640w, /img/hero-960.webp 960w, /img/hero-1280.webp 1280w" sizes="(max-width: 860px) 16rem, 20rem" width="640" height="800" fetchpriority="high" alt="Joshuel smiling, arms crossed on a table">
         </figure>
         <div class="hero__copy">
           <span class="status">open to remote roles with international teams</span>
@@ -132,7 +133,7 @@
         </div>
         <!-- Conteúdo do currículo de 2026-11-22 (Joshuel_Nobre_Resume_EN.docx). Fotos por empresa:
              uma .gallery dentro de .job__body, até 3 imagens WebP sem EXIF, loading="lazy".
-             Navan: provisório, os tópicos são os da Smartrips no currículo até o Joshuel escrever os próprios. -->
+             Navan: os 3 tópicos aprovados pelo Joshuel em 2026-11-30 (em português), traduzidos para o inglês. -->
         <ol class="timeline" role="list">
           <li class="job job--current reveal">
             <div class="job__side">
@@ -143,18 +144,9 @@
             <div class="job__body">
               <h3 class="job__role">DevOps Engineer / SRE</h3>
               <ul class="job__points">
-                <li>Focal point for infrastructure, security and incident response for the production platform on AWS.</li>
-                <li>Provision the entire AWS infrastructure with Terraform (EKS, RDS, ElastiCache, SQS, S3, KMS, IAM, CloudFront, Route53, SES and ECR) as versioned modules.</li>
-                <li>Administer multiple Amazon EKS clusters, including zero-downtime production upgrades (API compatibility and add-on validation) and troubleshooting of events, pods, HPA, resource limits and Linux nodes under load.</li>
-                <li>Built the observability stack with Prometheus, Grafana, Loki, Tempo and OpenTelemetry (distributed tracing), with PromQL dashboards for SLIs/SLOs, latency and resource usage.</li>
-                <li>Run CI/CD pipelines with GitHub Actions, using shared reusable workflows, and deploy to Kubernetes with Helm.</li>
-                <li>Use AI tools to write infrastructure code and automation (AI-assisted coding) and to troubleshoot incidents.</li>
-                <li>Led vulnerability remediation, bringing container image and AWS resource findings to zero with recurring Trivy scans and base image updates.</li>
-                <li>Harden workloads via securityContext (non-root, no privilege escalation, dropped capabilities, read-only filesystem, seccomp).</li>
-                <li>Retired the VPN in favor of ZTNA with Cloudflare Zero Trust and WARP (identity-based, per-application access), and manage Cloudflare DNS and edge with firewall rules and geoblocking.</li>
-                <li>Protect and audit the AWS environment with GuardDuty, WAF, KMS and event tracking through CloudTrail.</li>
-                <li>Own the company's security documentation and the Disaster Recovery strategy for production.</li>
-                <li>Administer Google Workspace: user accounts, groups, sharing permissions and security policies.</li>
+                <li>Fix vulnerabilities in the infrastructure and services, prioritizing by risk and following each one through to closure.</li>
+                <li>Support the development team with deploys, pipelines and troubleshooting in AWS environments.</li>
+                <li>Help run the AWS platform, including secure access through ZTNA with Cloudflare.</li>
               </ul>
             </div>
           </li>
@@ -366,9 +358,9 @@
           <div class="card reveal">
             <h3>Certifications</h3>
             <ul class="cred-list" role="list">
-              <li><strong>AWS Certified Solutions Architect – Associate</strong><span>Amazon Web Services</span></li>
-              <li><strong>AWS Certified Cloud Practitioner</strong><span>Amazon Web Services</span></li>
-              <li><strong>Google Cloud Associate Cloud Engineer</strong><span>Google Cloud</span></li>
+              <li><strong>AWS Certified Solutions Architect – Associate</strong><span>Amazon Web Services</span><a href="https://www.credly.com/badges/bc8065b1-3aac-47dd-8d6b-45d91ad4711f" target="_blank" rel="noopener" aria-label="Verify AWS Certified Solutions Architect – Associate on Credly (opens in a new tab)"><svg aria-hidden="true"><use href="#i-external"/></svg>Verify</a></li>
+              <li><strong>AWS Certified Cloud Practitioner</strong><span>Amazon Web Services</span><a href="https://www.credly.com/badges/b3a5e805-879c-40a7-8ccb-dd6c514216b7" target="_blank" rel="noopener" aria-label="Verify AWS Certified Cloud Practitioner on Credly (opens in a new tab)"><svg aria-hidden="true"><use href="#i-external"/></svg>Verify</a></li>
+              <li><strong>Google Cloud Certified – Associate Cloud Engineer</strong><span>Google Cloud</span><a href="https://www.credly.com/badges/a152dcc7-35d5-45e3-881f-958d3b5f915a" target="_blank" rel="noopener" aria-label="Verify Google Cloud Certified – Associate Cloud Engineer on Credly (opens in a new tab)"><svg aria-hidden="true"><use href="#i-external"/></svg>Verify</a></li>
             </ul>
           </div>
           <div class="card reveal">
