@@ -62,17 +62,19 @@
 .nav {
   display: flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
 }
 
 .nav__links {
   display: flex;
-  gap: var(--space-1);
+  gap: var(--space-2);
 }
 
 .nav__links a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
   min-height: 2.75rem;
   padding-inline: var(--space-3);
   border-radius: var(--radius-sm);
@@ -97,8 +99,15 @@
     display: none;
   }
 
-  .nav__links {
-    gap: 0;
+  /* 44 px de toque; o desenho do emblema e o do tema ficam perto das margens da página */
+  .brand {
+    justify-content: center;
+    width: 2.75rem;
+    margin-inline-start: -0.375rem;
+  }
+
+  .theme-toggle {
+    margin-inline-end: -0.375rem;
   }
 
   .nav__links a {
@@ -107,23 +116,23 @@
   }
 }
 
-/* celular estreito (360 px): menos respiro entre os links, para o emblema não encolher */
-@media (max-width: 380px) {
-  .nav__links a {
-    padding-inline: var(--space-1);
-  }
-}
-
-/* 320 px: os links e o botão de tema ocupam a linha toda; o nome já está logo abaixo */
-@media (max-width: 345px) {
-  .brand {
-    display: none;
-  }
-
+/* celular: os links dividem a largura que sobra, com 8 px ou mais entre os alvos */
+@media (max-width: 480px) {
   .nav,
   .nav__links {
     flex: 1;
     justify-content: space-between;
+  }
+
+  .nav__links a {
+    padding-inline: 0;
+  }
+}
+
+/* 320 px: não cabe tudo com 44 px; sai o emblema, o nome já está logo abaixo */
+@media (max-width: 355px) {
+  .brand {
+    display: none;
   }
 }
 
@@ -499,8 +508,9 @@
   display: block;
 }
 
-/* o quadro corta o anel de foco do link; quem mostra é o quadro */
+/* o quadro corta o anel de foco do link; quem mostra é o quadro (contorno: alto contraste) */
 .arch-wrap:has(.arch-open:focus-visible) {
+  outline: 2px solid transparent;
   box-shadow: var(--focus);
 }
 
@@ -509,6 +519,25 @@
 @media (max-width: 760px) {
   .arch-wrap img {
     min-width: 60rem;
+  }
+}
+
+/* no papel não há abas nem rolagem: todos os diagramas, inteiros */
+@media print {
+  .js .arch-tabs__list {
+    display: none;
+  }
+
+  .arch-wrap[hidden] {
+    display: block;
+  }
+
+  .arch-wrap {
+    break-inside: avoid;
+  }
+
+  .arch-wrap img {
+    min-width: 0;
   }
 }
 
