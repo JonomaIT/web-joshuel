@@ -72,7 +72,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: none;
+  outline: 2px solid transparent; /* o alto contraste do Windows apaga o box-shadow e pinta este contorno */
   box-shadow: var(--focus);
   border-radius: var(--radius-sm);
 }
@@ -131,27 +131,23 @@ code,
   top: var(--space-4);
 }
 
-/* Aparece ao rolar (main.js). Sem JavaScript, ou com "reduzir animações", tudo já está visível. */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity var(--duration) var(--ease-out), transform var(--duration) var(--ease-out);
-}
+/* Aparece ao rolar (main.js). Sem JavaScript, com "reduzir animações" ou ao imprimir, tudo já está visível. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity var(--duration) var(--ease-out), transform var(--duration) var(--ease-out);
+  }
 
-.js .reveal.is-visible {
-  opacity: 1;
-  transform: none;
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .js .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 
   *,
