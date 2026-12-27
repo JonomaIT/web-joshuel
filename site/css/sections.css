@@ -40,6 +40,7 @@
 .brand {
   display: inline-flex;
   align-items: center;
+  min-height: 2.75rem;
   gap: var(--space-3);
   color: var(--text);
   text-decoration: none;
@@ -70,7 +71,10 @@
 }
 
 .nav__links a {
-  padding: var(--space-2) var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: var(--space-3);
   border-radius: var(--radius-sm);
   color: var(--text-muted);
   font-size: var(--text-sm);
@@ -98,11 +102,28 @@
   }
 
   .nav__links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
     padding-inline: var(--space-2);
     font-size: var(--text-xs);
+  }
+}
+
+/* celular estreito (360 px): menos respiro entre os links, para o emblema não encolher */
+@media (max-width: 380px) {
+  .nav__links a {
+    padding-inline: var(--space-1);
+  }
+}
+
+/* 320 px: os links e o botão de tema ocupam a linha toda; o nome já está logo abaixo */
+@media (max-width: 345px) {
+  .brand {
+    display: none;
+  }
+
+  .nav,
+  .nav__links {
+    flex: 1;
+    justify-content: space-between;
   }
 }
 
@@ -205,8 +226,7 @@
 
 .hero__social {
   display: flex;
-  gap: var(--space-1);
-  margin-left: var(--space-2);
+  gap: var(--space-2);
 }
 
 @media (max-width: 860px) {
@@ -410,7 +430,7 @@
 .js .arch-tabs__list {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1);
+  gap: var(--space-2);
 }
 
 /* celular: as abas quebram linha, todas visíveis */
@@ -477,6 +497,11 @@
 
 .arch-open {
   display: block;
+}
+
+/* o quadro corta o anel de foco do link; quem mostra é o quadro */
+.arch-wrap:has(.arch-open:focus-visible) {
+  box-shadow: var(--focus);
 }
 
 /* celular: perto do tamanho original, para o texto do diagrama continuar legível; o quadro rola de
@@ -573,7 +598,7 @@
 /* ------------------------------------------------------------------ stack */
 .stack {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: var(--space-8) var(--space-10);
 }
 
@@ -586,7 +611,7 @@
 /* ------------------------------------------------------------------ certificações e formação */
 .credentials {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   gap: var(--space-4);
 }
 
@@ -597,7 +622,8 @@
 
 .cred-list li {
   display: grid;
-  gap: 2px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px var(--space-4);
 }
 
 .cred-list strong {
@@ -605,6 +631,7 @@
 }
 
 .cred-list span {
+  grid-column: 1;
   color: var(--text-subtle);
   font: var(--text-xs) / 1.6 var(--font-mono);
 }
@@ -613,9 +640,9 @@
 .cred-list a {
   display: inline-flex;
   align-items: center;
-  justify-self: start;
+  grid-area: 1 / 2 / span 2;
   gap: var(--space-1);
-  min-height: 1.5rem;
+  min-height: 2.75rem;
   font: 500 var(--text-xs) / 1 var(--font-sans);
   color: var(--link);
   text-decoration: none;
@@ -656,7 +683,7 @@
 
 .language__level {
   font: 500 var(--text-sm) / 1.5 var(--font-mono);
-  color: var(--link);
+  color: var(--text-muted);
 }
 
 .language__detail {

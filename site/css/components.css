@@ -94,8 +94,8 @@
 .icon-btn {
   display: inline-grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background: transparent;
@@ -151,6 +151,7 @@
 
 .status::before {
   content: "";
+  flex: none; /* continua redondo quando o texto quebra linha */
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
@@ -188,7 +189,7 @@
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   padding: var(--space-6);
 }
 
