@@ -35,8 +35,9 @@ after(async () => {
 // Abre o endereço e guarda o que não respondeu 200 e os erros de JavaScript
 async function open(path, width, height, options = {}) {
   const page = await browser.newPage({ viewport: { width, height }, colorScheme: 'dark', reducedMotion: 'reduce', ...options })
+  page.setDefaultTimeout(10_000) // uma quebra falha em segundos, não em 30 s
   page.failed = []
-  page.on('response', (r) => { if (r.status() !== 200) page.failed.push(new URL(r.url()).pathname) })
+  page.on('response', (r) => { if (r.status() !== 200) page.failed.push(`${r.status()} ${new URL(r.url()).pathname}`) })
   page.on('pageerror', (e) => page.failed.push(e.message))
   await page.goto(url + path, { waitUntil: 'load' })
   await page.evaluate(() => document.fonts.ready)
@@ -57,19 +58,55 @@ for (const [width, height] of [[320, 740], [390, 844], [768, 1024], [1440, 900]]
   })
 }
 
-test('endereço que não existe mostra a página 404 completa e leva ao início', async () => {
-  for (const [width, height] of [[320, 740], [1440, 900]]) {
-    // Numa subpasta, um caminho relativo quebraria o visual
-    const page = await open('folder/missing', width, height)
-    assert.deepEqual(page.failed, ['/folder/missing'], 'só o endereço pedido responde 404')
-    assert.equal(await page.locator('h1').textContent(), 'This page doesn’t exist')
-    assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(5, 6, 8)')
-    assert.equal(await pageWidth(page), width)
-    for (const link of await page.locator('a').all()) assert.ok((await link.boundingBox()).height >= 44)
-    await page.click('main .btn--primary')
-    await page.waitForURL(url)
-    await page.close()
+// Contraste entre o texto e o cartão, pela fórmula da WCAG
+const titleContrast = (page) => page.evaluate(() => {
+  const light = (color) => {
+    const [r, g, b] = color.match(/[\d.]+/g).map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
   }
+  const pair = [getComputedStyle(document.querySelector('h1')).color, getComputedStyle(document.querySelector('.card')).backgroundColor].map(light).sort((x, y) => y - x)
+  return (pair[0] + 0.05) / (pair[1] + 0.05)
+})
+
+for (const [colorScheme, background] of [['dark', 'rgb(5, 6, 8)'], ['light', 'rgb(246, 247, 249)']]) {
+  test(`endereço que não existe mostra a página 404 completa, tema ${colorScheme}`, async () => {
+    for (const [width, height] of [[320, 740], [390, 844], [1440, 900]]) {
+      // Numa subpasta, um caminho relativo quebraria o visual
+      const page = await open('folder/missing', width, height, { colorScheme })
+      assert.deepEqual(page.failed, ['404 /folder/missing'], 'só o endereço pedido falha, com 404')
+      assert.equal(await page.locator('h1').textContent(), 'This page doesn’t exist')
+      assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex')
+      assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), background)
+      assert.ok(await titleContrast(page) >= 4.5, 'título legível')
+      assert.equal(await pageWidth(page), width)
+      for (const link of await page.locator('a').all()) assert.ok((await link.boundingBox()).height >= 44)
+      await page.click('main .btn--primary')
+      await page.waitForURL(url)
+      await page.close()
+    }
+  })
+}
+
+test('na página 404, o teclado passa por tudo com foco visível e abre os projetos', async () => {
+  const page = await open('folder/missing', 390, 844)
+  const stops = []
+  for (let i = 0; i < 4; i++) {
+    await page.keyboard.press('Tab')
+    stops.push(await page.evaluate(() => {
+      const el = document.activeElement
+      return [el.getAttribute('href') ?? el.className, getComputedStyle(el).boxShadow !== 'none']
+    }))
+  }
+  assert.deepEqual(stops, [['/', true], ['icon-btn theme-toggle', true], ['/', true], ['/#projects', true]])
+  await page.keyboard.press('Enter')
+  await page.waitForURL(`${url}#projects`)
+  // A seção abre no alto da tela, não só o endereço muda
+  await page.waitForFunction(() => {
+    const top = document.getElementById('projects')?.getBoundingClientRect().top
+    return top >= 0 && top < innerHeight / 2
+  })
+  assert.ok(await page.locator('#projects h2').first().isVisible())
+  await page.close()
 })
 
 test('o tema escolhido no início continua na página 404', async () => {
