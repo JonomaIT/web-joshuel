@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Joshuel</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#050608" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+  <!-- Aparece em qualquer endereço que não existe, até em subpastas: todo caminho começa com / -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/sections.css">
+  <!-- O tema escolhido entra antes de pintar a página (igual ao index.html). -->
+  <script>
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") {
+        document.documentElement.dataset.theme = t;
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = t === "light" ? "#f6f7f9" : "#050608"; });
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body class="lost">
+  <header class="site-header">
+    <div class="container site-header__bar">
+      <a class="brand" href="/" aria-label="Joshuel, home">
+        <img src="/img/emblem-mark-32.webp" srcset="/img/emblem-mark-32.webp 1x, /img/emblem-mark-64.webp 2x, /img/emblem-mark-96.webp 3x" width="32" height="32" alt="">
+        <span class="brand__name">Joshuel</span>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle light and dark theme">
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+    <div class="brand-line"></div>
+  </header>
+
+  <main class="container">
+    <div class="card contact__card">
+      <span class="eyebrow">Error 404</span>
+      <h1 class="contact__title">This page doesn’t exist</h1>
+      <p class="section__lead">The address may have changed or been mistyped.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="/">Go to the home page</a>
+        <a class="btn btn--secondary" href="/#projects">See the projects</a>
+      </div>
+      <svg class="loop" viewBox="0 0 200 100" aria-hidden="true">
+        <linearGradient id="loop-gradient" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="180" y2="0">
+          <stop offset="0" stop-color="#30b1ff"/>
+          <stop offset="0.3" stop-color="#3169f7"/>
+          <stop offset="0.55" stop-color="#7c5ce0"/>
+          <stop offset="0.82" stop-color="#fd742a"/>
+          <stop offset="1" stop-color="#f7982b"/>
+        </linearGradient>
+        <path pathLength="1" d="M100 50C82 20 40 14 34 50s48 30 66 0 48-36 66 0-48 30-66 0"/>
+      </svg>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__bar">
+      <p>© 2026 Joshuel · Jonoma IT · Fortaleza, Brazil</p>
+      <p class="mono">served by the Jonoma IT platform · AWS + Cloudflare</p>
+    </div>
+  </footer>
+
+  <script src="/main.js" defer></script>
+</body>
+</html>

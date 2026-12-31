@@ -28,3 +28,11 @@ Fonts: Geist and Geist Mono (OFL), served locally. No trackers, no external requ
 ```bash
 cd site && python3 -m http.server 8790
 ```
+
+## Test
+
+Opens the site in the installed Chrome: no sideways scroll, contact links, theme, diagram tabs, the 404 page and every file the pages use. The same test runs on each pull request.
+
+```bash
+cd tests && npm ci && npm test
+```
