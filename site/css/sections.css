@@ -776,3 +776,20 @@
 .site-footer .mono {
   font-size: var(--text-xs);
 }
+
+/* ------------------------------------------------------------------ 404.html: pouco texto, o cartão no meio e o rodapé no fim da tela */
+.lost {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100svh;
+}
+
+.lost main {
+  align-self: center;
+  padding-block: var(--space-10);
+}
+
+/* sem os links do menu, o emblema cabe até em 320 px */
+.lost .brand {
+  display: inline-flex;
+}
